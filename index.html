@@ -1167,15 +1167,22 @@
       padding-top: var(--s-3);
       border-top: 1px solid var(--rule);
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--s-3);
+    }
+    @media (max-width: 520px) {
+      .fig-caption {
+        flex-wrap: wrap;
+      }
     }
     .fig-meta {
       display: flex;
       flex-direction: column;
       gap: var(--s-1);
+      flex: 1;
+      min-width: 0;
       max-width: 58ch;
     }
     .fig-text {
@@ -1196,6 +1203,7 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       border-radius: 0;
     }
     .fig-table-btn:hover {
@@ -1506,24 +1514,25 @@
     }
     .rot-bars-stage {
       position: relative;
-      height: clamp(320px, 50svh, 460px);
+      height: clamp(320px, 46svh, 440px);
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0;
       align-items: end;
       border-bottom: 1.5px solid var(--ink);
+      overflow: hidden;
     }
     .rot-bars-stage--outlook {
-      height: clamp(230px, 38svh, 330px);
+      height: clamp(240px, 36svh, 340px);
       margin-top: var(--s-6);
     }
     .rot-bars-stage--outlook .rot-num-text {
-      font-size: clamp(60px, 8.2vw, 148px);
+      font-size: clamp(48px, 5.2vw, 90px);
     }
     @media (max-width: 767px) {
       .rot-bars-stage--outlook .rot-num-text {
-        font-size: clamp(56px, 20vw, 96px);
+        font-size: clamp(40px, 11vw, 72px);
       }
     }
     .rot-bar-btn {
@@ -1562,8 +1571,8 @@
     }
     .rot-num-anchor {
       position: absolute;
-      left: 4px;
-      bottom: 8px;
+      left: 8px;
+      bottom: 10px;
       width: 0;
       height: 0;
       overflow: visible;
@@ -1579,16 +1588,21 @@
     }
     .rot-num-text {
       display: inline-block;
-      font-size: var(--t-numeral);
+      font-size: clamp(60px, 7.2vw, 120px);
       font-weight: 400;
-      line-height: 0.92;
-      letter-spacing: -0.035em;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
       color: var(--ink);
       white-space: nowrap;
       font-feature-settings: "ss01" 0;
       font-variant-numeric: lining-nums tabular-nums;
       transform-origin: 0 0;
       transform: rotate(-90deg);
+    }
+    @media (max-width: 767px) {
+      .rot-num-text {
+        font-size: clamp(44px, 12.5vw, 80px);
+      }
     }
     .rot-num-text.is-exiting {
       opacity: 0;
@@ -2590,23 +2604,57 @@
     .funnel-step-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
       margin-top: var(--s-3);
     }
-    .funnel-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
+    .funnel-summary-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
       gap: var(--s-3);
-      padding: var(--s-2) var(--s-3);
+      padding-bottom: var(--s-3);
+      margin-bottom: var(--s-3);
+      border-bottom: 1px solid var(--rule);
+    }
+    .funnel-summary-kpi {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--cat-4-ink);
+    }
+    .funnel-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 14px;
       background: var(--paper-raised);
-      border-left: 3px solid var(--cat-1);
+      border-left: 3px solid var(--step-col, var(--cat-1));
       font-size: 13px;
+    }
+    .funnel-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+    }
+    .funnel-ret-track {
+      height: 5px;
+      width: 100%;
+      background: color-mix(in srgb, var(--ink) 7%, transparent);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .funnel-ret-fill {
+      height: 100%;
+      background: var(--step-col, var(--cat-1));
+      border-radius: 99px;
     }
     .funnel-drop {
       color: var(--cat-4-ink);
       font-weight: 600;
       white-space: nowrap;
+      font-size: 12.5px;
     }
     .svg-halo {
       paint-order: stroke fill;
@@ -3397,7 +3445,7 @@
               <span class="line"><span class="line-inner">বিভাজন ফিল্টার করুন।</span></span>
             </h2>
             <hr class="rule-strong">
-            <div class="controls-row">
+            <div class="controls-row" style="position:relative;z-index:6;">
               <div class="seg-group" role="group" aria-label="অঞ্চল অনুযায়ী কেপিআই বার ফিল্টার করুন">
                 <button type="button" class="seg-btn" data-limit-region="Global" aria-pressed="true">বৈশ্বিক</button>
                 <button type="button" class="seg-btn" data-limit-region="Europe" aria-pressed="false">ইউরোপ</button>
@@ -3801,9 +3849,12 @@
                 <div class="funnel-host" id="chart12b"></div>
                 <div id="cap12b"></div>
               </div>
-              <div class="ext-panel--raised">
-                <p class="mono-meta" style="margin-bottom:var(--s-2);">ফানেল বিশ্লেষণ ও ড্রপ-অফ</p>
-                <p style="margin:0 0 var(--s-3);font-size:14px;color:var(--ink-2);line-height:1.5;">প্রতিটি ধাপে আগের ধাপ থেকে কত শতাংশ ব্যবহারকারী অবশিষ্ট থাকছেন এবং কোথায় সবচেয়ে বেশি উন্নতির সুযোগ রয়েছে তার সংক্ষিপ্ত তালিকা:</p>
+              <div class="ext-panel">
+                <div class="ext-panel-head">
+                  <h3 class="ext-panel-title">ফানেল বিশ্লেষণ ও ড্রপ-অফ</h3>
+                  <span class="mono-meta">ধাপভিত্তিক অবশিষ্ট হার</span>
+                </div>
+                <div class="funnel-summary-bar" id="funnelSummaryBar"></div>
                 <div class="funnel-step-list" id="funnelStatsList"></div>
               </div>
             </div>
@@ -8044,11 +8095,24 @@
     function renderFunnel() {
       const host = document.getElementById('chart12b');
       const listHost = document.getElementById('funnelStatsList');
+      const summaryHost = document.getElementById('funnelSummaryBar');
       if (!host || !listHost) return;
       const steps = EXT_DATA.funnel;
       const maxC = steps[0].count;
-      const w = 640, topPad = 24, rowH = 42, gap = 18;
-      const h = topPad + steps.length * rowH + (steps.length - 1) * gap + 14;
+      const lastStep = steps[steps.length - 1];
+      const overallPct = (lastStep.count / maxC) * 100;
+
+      if (summaryHost) {
+        summaryHost.innerHTML = '';
+        summaryHost.appendChild(el('div', {}, [
+          el('div', { class: 'mono-meta', text: 'চূড়ান্ত রূপান্তর হার' }),
+          el('div', { style: 'font-size:13px;color:var(--ink-2);margin-top:2px;', text: `${fmt(maxC)} দর্শকের মধ্যে ${fmt(lastStep.count)}টি চুক্তি` })
+        ]));
+        summaryHost.appendChild(el('span', { class: 'funnel-summary-kpi num', text: `${fmt(overallPct, 1)}%` }));
+      }
+
+      const w = 640, topPad = 30, rowH = 40, gap = 22;
+      const h = topPad + steps.length * rowH + (steps.length - 1) * gap + 12;
       const labelRightX = 166;
       const barX = 184;
       const barMaxW = 300;
@@ -8060,23 +8124,27 @@
         viewBox: `0 0 ${w} ${h}`,
         style: 'width:100%;max-width:660px;margin:0 auto;height:auto;display:block;',
         role: 'group',
-        'aria-label': 'ব্যবহারকারী রূপান্তর ফানেল চার্ট (১০০% থেকে ৩.৯% আনুপাতিক স্কেল)'
+        'aria-label': 'ব্যবহারকারী রূপান্তর ফানেল চার্ট (১০০% থেকে ৩.৯% প্রকৃত আনুপাতিক স্কেল)'
       });
 
-      // Subtle reference header for true linear scale
+      // Subtle bracket indicating exact 100% baseline width
+      svgEl.appendChild(svg('path', {
+        d: `M ${barX} 21 L ${barX} 16 L ${barX + barMaxW} 16 L ${barX + barMaxW} 21`,
+        fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 1, opacity: 0.65
+      }));
       svgEl.appendChild(svg('text', {
-        x: cx, y: 13, 'text-anchor': 'middle', class: 'svg-micro',
+        x: cx, y: 11, 'text-anchor': 'middle', class: 'svg-micro',
         style: 'fill:var(--ink-3);',
-        text: 'আনুপাতিক প্রস্থ · ১০০% ভিত্তি স্কেল'
+        text: '১০০% ভিত্তি স্কেল (প্রকৃত আনুপাতিক প্রস্থ)'
       }));
 
-      // Center guide line
+      // Whisper-soft center guide
       svgEl.appendChild(svg('line', {
         x1: cx, y1: topPad - 2, x2: cx, y2: h - 10,
-        stroke: 'var(--rule)', 'stroke-width': 1, 'stroke-dasharray': '2 3'
+        stroke: 'var(--rule)', 'stroke-width': 1, 'stroke-dasharray': '2 3', opacity: 0.65
       }));
 
-      // Pass 1: subtle connecting trapezoids between exact linear edges
+      // Pass 1: smooth translucent funnel taper connecting exact linear edges
       for (let i = 0; i < steps.length - 1; i++) {
         const s = steps[i];
         const next = steps[i + 1];
@@ -8086,12 +8154,14 @@
         const y1 = y0 + gap;
         svgEl.appendChild(svg('polygon', {
           points: `${(cx - wt / 2).toFixed(1)},${y0} ${(cx + wt / 2).toFixed(1)},${y0} ${(cx + wb / 2).toFixed(1)},${y1} ${(cx - wb / 2).toFixed(1)},${y1}`,
-          fill: s.color, 'fill-opacity': '0.16',
+          fill: s.color, 'fill-opacity': '0.18',
           'pointer-events': 'none'
         }));
       }
 
-      // Pass 2: ghost 100% baseline track, exact linear colored bar, crisp outside labels
+      listHost.innerHTML = '';
+
+      // Pass 2: soft borderless track wash + exact linear bar + clean labels outside
       steps.forEach((s, i) => {
         const bw = widthFor(s.count);
         const pct = (s.count / maxC) * 100;
@@ -8099,10 +8169,10 @@
         const yMid = y0 + rowH / 2;
         const convFromPrev = i === 0 ? 100 : (s.count / steps[i - 1].count) * 100;
 
-        // Ghost 100% track so exact drop from 100% is instantly visible
+        // Soft seamless background wash (no heavy box border)
         svgEl.appendChild(svg('rect', {
-          x: barX, y: y0, width: barMaxW, height: rowH, rx: 3,
-          fill: 'var(--paper-raised)', stroke: 'var(--rule)', 'stroke-width': 1, opacity: 0.75,
+          x: barX, y: y0, width: barMaxW, height: rowH, rx: 4,
+          fill: 'var(--ink)', 'fill-opacity': '0.045',
           'pointer-events': 'none'
         }));
 
@@ -8113,13 +8183,13 @@
         });
 
         const bar = svg('rect', {
-          x: (cx - bw / 2).toFixed(1), y: y0, width: Math.max(2, bw).toFixed(1), height: rowH, rx: 3,
+          x: (cx - bw / 2).toFixed(1), y: y0, width: Math.max(3, bw).toFixed(1), height: rowH, rx: 4,
           fill: s.color,
           style: 'transition:opacity 180ms;'
         });
         rowG.appendChild(bar);
 
-        // Left step label (always readable, zero clipping)
+        // Left step label
         rowG.appendChild(svg('text', {
           x: labelRightX, y: yMid + 5, 'text-anchor': 'end',
           style: 'font-size:13.5px;font-weight:600;fill:var(--ink);',
@@ -8152,12 +8222,15 @@
 
         if (i > 0) {
           const drop = 100 - convFromPrev;
-          listHost.appendChild(el('div', { class: 'funnel-row' }, [
-            el('div', {}, [
-              el('strong', { text: `${steps[i - 1].step} → ${s.step}` }),
-              el('div', { style: 'font-size:12px;color:var(--ink-2);', text: `অবশিষ্ট: ${fmt(convFromPrev, 1)}% (${fmt(s.count)} জন)` })
+          listHost.appendChild(el('div', { class: 'funnel-row', style: `--step-col:${s.color};` }, [
+            el('div', { class: 'funnel-row-top' }, [
+              el('strong', { style: 'font-size:13px;', text: `${steps[i - 1].step} → ${s.step}` }),
+              el('span', { class: 'funnel-drop num', text: `↓ ${fmt(drop, 1)}%` })
             ]),
-            el('span', { class: 'funnel-drop num', text: `↓ ${fmt(drop, 1)}%` })
+            el('div', { class: 'funnel-ret-track', 'aria-hidden': 'true' },
+              el('div', { class: 'funnel-ret-fill', style: `width:${convFromPrev.toFixed(1)}%;` })
+            ),
+            el('div', { style: 'font-size:12px;color:var(--ink-2);', text: `অবশিষ্ট: ${fmt(convFromPrev, 1)}% (${fmt(s.count)} জন)` })
           ]));
         }
       });
